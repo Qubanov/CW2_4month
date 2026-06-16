@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>CineBoard</title>
+</head>
+<body>
+
+<nav>
+    <a href="{% url 'film_list' %}"><strong>CineBoard</strong></a>
+    &nbsp;|&nbsp;
+    {% if user.is_authenticated %}
+        Привет, <strong>{{ user.username }}</strong>!
+        &nbsp;|&nbsp;
+        <a href="{% url 'film_create' %}">+ Добавить фильм</a>
+        &nbsp;|&nbsp;
+        <a href="{% url 'logout' %}">Выйти</a>
+    {% else %}
+        <a href="{% url 'login' %}">Войти</a>
+        &nbsp;|&nbsp;
+        <a href="{% url 'register' %}">Регистрация</a>
+    {% endif %}
+</nav>
+
+<hr>
+
+{% block content %}
+{% endblock %}
+
+</body>
+</html>

@@ -1,0 +1,38 @@
+{% extends 'cineboard/base.html' %}
+
+{% block content %}
+<h1>{{ film.title }}</h1>
+
+{% if film.photo %}
+    <img src="{{ film.photo.url }}" alt="{{ film.title }}" width="200">
+    <br><br>
+{% endif %}
+
+<table border="1" cellpadding="8">
+    <tr><td><strong>Год выпуска</strong></td><td>{{ film.year }}</td></tr>
+    <tr><td><strong>Режиссёр</strong></td><td>{{ film.director }}</td></tr>
+    <tr><td><strong>Страна</strong></td><td>{{ film.country }}</td></tr>
+    <tr><td><strong>Жанр</strong></td><td>{{ film.genre }}</td></tr>
+    <tr><td><strong>Длительность</strong></td><td>{{ film.duration }} мин.</td></tr>
+    <tr><td><strong>Язык</strong></td><td>{{ film.language }}</td></tr>
+    <tr><td><strong>Рейтинг</strong></td><td>{{ film.rating }} / 10</td></tr>
+    <tr><td><strong>Бюджет</strong></td><td>{{ film.budget|default:"Не указан" }} $</td></tr>
+    <tr><td><strong>Добавил</strong></td><td>{{ film.author }}</td></tr>
+    <tr><td><strong>Дата добавления</strong></td><td>{{ film.created_at|date:"d.m.Y" }}</td></tr>
+</table>
+
+<br>
+<h3>Описание:</h3>
+<p>{{ film.description }}</p>
+
+<br>
+{% if user == film.author %}
+    <a href="{% url 'film_edit' film.pk %}">Редактировать</a>
+    &nbsp;&nbsp;
+    <a href="{% url 'film_delete' film.pk %}">Удалить</a>
+    <br><br>
+{% endif %}
+
+<a href="{% url 'film_list' %}">Назад к списку</a>
+
+{% endblock %}
